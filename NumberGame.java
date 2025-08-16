@@ -1,51 +1,52 @@
 
+
 import java.util.Random;
 import java.util.Scanner;
 
 public class NumberGame {
-	private static final int MAX_NUMBER = 100;
-	private static final int MAX_ATTEMPTS = 7;
+	private static final int MAXIMUM_NUMBER = 100;
+	private static final int MAXIMUM_ATTEMPTS = 7;
 	public static void main(String[] args) {
-		Scanner sc = new Scanner(System.in);
+		Scanner scan = new Scanner(System.in);
 		Random random = new Random();
-		int roundsWon = 0, totalRounds = 0;
+		int successes = 0, totalRounds = 0;
         char playAgain = 'y';
         while (playAgain == 'y' || playAgain == 'Y') {
             totalRounds++;
-            int targetNumber = random.nextInt(MAX_NUMBER) + 1;
+            int goalNumber = random.nextInt(MAXIMUM_NUMBER) + 1;
             int attempts = 0;
-            System.out.println("Round " + totalRounds + ": Guess the number between 1 and " + MAX_NUMBER + ".");
-            while (attempts < MAX_ATTEMPTS) {
+            System.out.println("Round " + totalRounds + ": Guess the number between 1 and " + MAXIMUM_NUMBER + ".");
+            while (attempts < MAXIMUM_ATTEMPTS) {
                 System.out.print("Your guess: ");
-                int guess = sc.nextInt();
+                int guess = scan.nextInt();
                 attempts++;
-                if (guess == targetNumber) {
+                if (guess == goalNumber) {
                     System.out.println("Correct! Attempts: " + attempts);
-                    roundsWon++;
-                    break; // Exit the present loop
+                    successes++;
+                    break; 
                 } 
-                else if (guess > targetNumber) {
+                else if (guess > goalNumber) {
                     System.out.println("Too high!");
                 } else {
                     System.out.println("Too low!");
                 }
             }
 
-            if (attempts == MAX_ATTEMPTS) {
-                System.out.println("Out of attempts! The number was: " + targetNumber);
+            if (attempts == MAXIMUM_ATTEMPTS) {
+                System.out.println("Out of attempts! The number was: " + goalNumber);
             }
 
-            printScore(roundsWon, totalRounds);
-            System.out.print("Play again? (y/n): ");
-            playAgain = sc.next().charAt(0);
-            sc.nextLine(); // Consume newline left-over
+            printScore(successes, totalRounds);
+            System.out.print("Wanna play again? (y/n): ");
+            playAgain = scan.next().charAt(0);
+            scan.nextLine(); 
         }
 
-        System.out.println("Thanks for playing! Your final score: " + roundsWon + " out of " + totalRounds);
-        sc.close();
+        System.out.println("Thank you for playing! Your final score: " + successes + " out of " + totalRounds + ".");
+        scan.close();
     }
 
-    private static void printScore(int roundsWon, int totalRounds) {
-        System.out.println("Score: " + roundsWon + " / " + totalRounds);
+    private static void printScore(int successes, int totalRounds) {
+        System.out.println("Score: " + successes + " / " + totalRounds);
     }
 }
